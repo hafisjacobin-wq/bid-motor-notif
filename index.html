@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BID MOTOR - ON Notification</title>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "4ade6ec9-6a0e-472e-af43-df6ccd75b88b",
+    });
+    const params = new URLSearchParams(window.location.search);
+    const phone = params.get("phone");
+    if (phone) {
+      try { await OneSignal.login(phone); } catch(e) {}
+    }
+    document.getElementById("btn-on").onclick = async function() {
+      await OneSignal.Slidedown.promptPush();
+      document.getElementById("status").innerText = "Dah ON! Boleh tutup page ni, balik ke app BID MOTOR.";
+      document.getElementById("status").style.color = "green";
+    };
+  });
+</script>
+<style>
+  body { font-family: sans-serif; background: #1e1e1e; color: white; text-align: center; padding: 30px 15px; }
+  h1 { font-size: 28px; }
+  button { background: #ffcc00; border: none; padding: 18px 25px; font-size: 20px; font-weight: bold; border-radius: 12px; width: 100%; max-width: 350px; }
+  .box { background: #2a2a2a; padding: 20px; border-radius: 12px; max-width: 400px; margin: 20px auto; }
+</style>
+</head>
+<body>
+  <h1>🏍️ BID MOTOR</h1>
+  <div class="box">
+    <h2>🔔 ON Notification</h2>
+    <p>Tekan butang bawah ni, lepas tu tekan <b>Allow / Benarkan</b>.</p>
+    <p>Lepas tu bila bid kau kena potong, phone kau akan bunyi notification walau app tutup.</p>
+    <button id="btn-on">🔔 TEKAN UNTUK ON NOTIFICATION</button>
+    <p id="status" style="margin-top:15px;"></p>
+    <p style="font-size:12px; color:#aaa;">Buat sekali je seumur hidup. Kalau tukar phone baru, buat balik kat sini.</p>
+  </div>
+  <a href="https://bid-motor.streamlit.app/" style="color:#ffcc00;">⬅️ Balik ke BID MOTOR</a>
+</body>
+</html>
